@@ -451,3 +451,11 @@ html[lang="ru"] .boss .bn { letter-spacing: .04em; }
 .lost { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 90px var(--pad) 60px; text-align: center; }
 .lost .logo { font-size: clamp(80px, 26vw, 180px); }
 .lost .cta { justify-content: center; margin-top: 8px; }
+
+/* banner cards (store feature graphics with text: never crop) */
+.gcard-art.banner { aspect-ratio: 1024 / 500; }
+.gcard-art.banner img { object-fit: cover; object-position: 50% 50%; }
+.gcard-art.banner::after { display: none; }
+.gcard:hover .gcard-art.banner img { transform: none; }
+.banner-card .gcard-body { margin-top: 0; padding-top: 22px; }
+@media (min-width: 900px) { .gcard-art.banner { aspect-ratio: 1024 / 500; min-height: 0; align-self: center; } .banner-card .gcard-body { padding-top: 28px; } }
