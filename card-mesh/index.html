@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ru"
+  data-title-ru="Card Mesh — пасьянс ассоциаций для Android · OneTap Garage"
+  data-title-en="Card Mesh — word association solitaire for Android · OneTap Garage">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){var l,d=document.documentElement;try{l=localStorage.getItem('lo-lang')}catch(e){}var q=/[?&]lang=(ru|en)\b/.exec(location.search);if(q)l=q[1];if(l!=='ru'&&l!=='en'){var n=(navigator.languages&&navigator.languages[0])||navigator.language||'ru';l=/^(ru|be|kk)\b/i.test(n)?'ru':'en'}d.lang=l;var t=d.getAttribute('data-title-'+l);if(t)document.title=t})();</script>
+<title>Card Mesh — пасьянс ассоциаций для Android · OneTap Garage</title>
+<meta name="description" content="Card Mesh — пасьянс ассоциаций и игра в слова без интернета: карты собираются не по мастям, а по смыслу. 1000+ уровней, 273 темы, 9 языков. Скоро в Google Play и RuStore.">
+<link rel="canonical" href="https://onetapgarage.ru/card-mesh/">
+<link rel="alternate" hreflang="ru" href="https://onetapgarage.ru/card-mesh/">
+<link rel="alternate" hreflang="en" href="https://onetapgarage.ru/card-mesh/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://onetapgarage.ru/card-mesh/">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#0b2a19">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OneTap Garage">
+<meta property="og:url" content="https://onetapgarage.ru/card-mesh/">
+<meta property="og:title" content="Card Mesh — пасьянс ассоциаций">
+<meta property="og:description" content="Кофе, чай, какао — что общего? Пасьянс в слова без интернета: 1000+ уровней, 273 темы. Скоро в Google Play и RuStore.">
+<meta property="og:image" content="https://onetapgarage.ru/card-mesh/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Card Mesh">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Card Mesh — word association solitaire">
+<meta name="twitter:description" content="Coffee, tea, cocoa — what do they have in common? An offline word solitaire: 1000+ levels, 273 categories.">
+<meta name="twitter:image" content="https://onetapgarage.ru/card-mesh/img/og.jpg">
+<meta name="twitter:image:alt" content="Card Mesh">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Card Mesh",
+  "alternateName": "Пасьянс ассоциации: Card Mesh",
+  "url": "https://onetapgarage.ru/card-mesh/",
+  "image": "https://onetapgarage.ru/card-mesh/img/og.jpg",
+  "applicationCategory": "GameApplication",
+  "genre": "Card",
+  "operatingSystem": "Android 7.1+",
+  "inLanguage": ["ru", "en", "es", "pt", "fr", "de", "it", "tr", "id"],
+  "author": { "@type": "Organization", "name": "OneTap Garage", "url": "https://onetapgarage.ru/" }
+}
+</script>
+<style>
+@font-face{font-family:'Russo One';font-weight:400;font-display:swap;src:url(../assets/fonts/russo-one-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Russo One';font-weight:400;font-display:swap;src:url(../assets/fonts/russo-one-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Exo 2';font-weight:500;font-display:swap;src:url(../assets/fonts/exo-2-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Exo 2';font-weight:700;font-display:swap;src:url(../assets/fonts/exo-2-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Exo 2';font-weight:500;font-display:swap;src:url(../assets/fonts/exo-2-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Exo 2';font-weight:700;font-display:swap;src:url(../assets/fonts/exo-2-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+
+:root{
+  color-scheme:dark;
+  --felt:#0b2a19;--felt2:#124a2b;--felt3:#1d6a3e;
+  --gold:#f2c75c;--gold2:#c9932f;--gold3:#fff0b8;
+  --cream:#f7eed6;--ink:#f4f1e6;--muted:#c3d6c4;--dark:#173d24;
+  --line:rgba(242,199,92,.28);
+  --cw:clamp(86px,25vw,128px);
+}
+*{box-sizing:border-box}
+html[lang=ru] .en,html[lang=en] .ru{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--ink);
+  font:500 16px/1.55 'Exo 2',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -8%,rgba(242,199,92,.20),transparent 60%),
+    radial-gradient(ellipse 120% 80% at 50% 0,var(--felt3),var(--felt2) 45%,var(--felt) 80%) fixed;
+  background-color:var(--felt);
+}
+body::before{ /* felt grain */
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a{color:var(--gold)}
+img{max-width:100%}
+.wrap{position:relative;max-width:1040px;margin:0 auto;padding:0 18px}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 0 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muted);font-size:14px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 12px;font:700 13px 'Exo 2',sans-serif;color:var(--muted)}
+.lang button[aria-pressed=true]{background:var(--gold);color:var(--dark)}
+
+/* hero */
+.hero{display:grid;gap:34px;align-items:center;padding:34px 0 26px}
+@media(min-width:880px){.hero{grid-template-columns:1fr 1.05fr;padding:54px 0 40px}}
+.intro{text-align:center}
+@media(min-width:880px){.intro{text-align:left}}
+.ic{width:112px;height:112px;border-radius:26px;box-shadow:0 0 0 2px rgba(242,199,92,.55),0 12px 34px rgba(0,0,0,.45)}
+h1{font:400 clamp(40px,7vw,60px)/1.02 'Russo One',sans-serif;margin:18px 0 6px;letter-spacing:.5px;
+  background:linear-gradient(180deg,var(--gold3),var(--gold) 55%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.tag{font:700 clamp(18px,2.6vw,22px)/1.3 'Exo 2',sans-serif;color:var(--cream);margin:0 0 14px}
+.lead{color:var(--muted);margin:0 auto 20px;max-width:520px}
+@media(min-width:880px){.lead{margin-left:0}}
+.soon{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+@media(min-width:880px){.soon{justify-content:flex-start}}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:14px;
+  background:rgba(4,20,11,.55);border:1px solid var(--line);font:700 14px/1.15 'Exo 2',sans-serif;color:var(--cream)}
+.pill small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+.pill svg{width:24px;height:24px;flex:none}
+.chips{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+@media(min-width:880px){.chips{justify-content:flex-start}}
+.chips li{padding:6px 12px;border-radius:999px;font-size:14px;font-weight:700;color:var(--gold3);
+  background:linear-gradient(180deg,rgba(242,199,92,.16),rgba(242,199,92,.06));border:1px solid var(--line)}
+
+/* riddle table */
+.table{position:relative;border-radius:26px;padding:22px 14px 20px;text-align:center;
+  background:radial-gradient(ellipse at 50% 70%,rgba(255,230,140,.16),transparent 60%),linear-gradient(180deg,#14542f,#0d3a21);
+  box-shadow:inset 0 0 0 2px rgba(242,199,92,.55),inset 0 0 0 7px rgba(5,25,13,.6),inset 0 0 0 8px rgba(242,199,92,.25),0 22px 60px rgba(0,0,0,.45)}
+.q{font:400 clamp(22px,3.6vw,30px) 'Russo One',sans-serif;color:var(--gold);margin:4px 0 2px;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.qsub{color:var(--cream);font-weight:700;margin:0 0 14px;min-height:1.55em}
+.fan{display:flex;justify-content:center;align-items:flex-end;height:calc(var(--cw)*1.78);margin-bottom:8px}
+.card{position:relative;width:var(--cw);aspect-ratio:300/517;flex:none;background:url(img/cards/face-cream.webp) center/100% 100% no-repeat;
+  border-radius:9%/5.2%;box-shadow:0 10px 22px rgba(0,0,0,.4);transition:transform .45s cubic-bezier(.2,.9,.3,1.3),opacity .3s}
+.fan .card:nth-child(1){transform:rotate(-9deg) translate(10px,8px)}
+.fan .card:nth-child(2){transform:translateY(-6px);z-index:1}
+.fan .card:nth-child(3){transform:rotate(9deg) translate(-10px,8px)}
+.card img{position:absolute;left:14%;top:14%;width:72%;height:auto;aspect-ratio:1}
+.card b{position:absolute;left:8%;right:8%;bottom:12%;font:700 clamp(12px,3.3vw,17px)/1.1 Georgia,'Times New Roman',serif;color:var(--dark);
+  overflow-wrap:anywhere}
+.card b.long{font-size:clamp(10px,2.8vw,14px)}
+.fan.swap .card{opacity:0;transform:translateY(18px) scale(.94)}
+.flip{all:unset;cursor:pointer;display:inline-block;width:calc(var(--cw)*1.02);aspect-ratio:300/517;perspective:900px;border-radius:9%/5.2%;
+  -webkit-tap-highlight-color:transparent}
+.flip:focus-visible{outline:3px solid var(--gold3);outline-offset:6px}
+.flip .in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.4,.4,1)}
+.flip.open .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:9%/5.2%;
+  background:url(img/cards/face-gold.webp) center/100% 100% no-repeat;box-shadow:0 0 28px rgba(255,214,110,.55),0 12px 26px rgba(0,0,0,.4);
+  display:flex;align-items:center;justify-content:center;padding-top:16%}
+.face.qm span{font:700 calc(var(--cw)*.62)/1 Georgia,serif;color:var(--dark);text-shadow:0 2px 0 rgba(255,255,255,.35)}
+.face.ans{transform:rotateY(180deg)}
+.face.ans span{font:700 clamp(15px,3.6vw,20px)/1.1 Georgia,serif;color:var(--dark);padding:0 9%;overflow-wrap:anywhere}
+.flip:not(.open) .face.qm{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 44px rgba(255,226,140,.85),0 12px 26px rgba(0,0,0,.4)}}
+.hint{font-size:13px;color:var(--muted);margin:12px 0 0;min-height:2.6em}
+.again{all:unset;cursor:pointer;display:inline-flex;gap:8px;align-items:center;margin-top:6px;padding:9px 18px;border-radius:999px;
+  font:700 14px 'Exo 2',sans-serif;color:var(--dark);background:linear-gradient(180deg,var(--gold3),var(--gold) 60%,var(--gold2));
+  box-shadow:0 4px 0 #8a6418,0 8px 18px rgba(0,0,0,.35);visibility:hidden}
+.again:active{transform:translateY(2px);box-shadow:0 2px 0 #8a6418}
+.again:focus-visible{outline:3px solid var(--gold3);outline-offset:3px}
+.open~.again,.table.done .again{visibility:visible}
+.table.done .hint{opacity:0}
+
+/* sections */
+section{padding:34px 0}
+h2{font:400 clamp(24px,4vw,32px)/1.15 'Russo One',sans-serif;color:var(--gold);text-align:center;margin:0 0 8px}
+.sub{color:var(--muted);text-align:center;margin:0 auto 24px;max-width:560px}
+.steps{display:grid;gap:14px;list-style:none;padding:0;margin:0;counter-reset:s}
+@media(min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{counter-increment:s;position:relative;padding:20px 18px 18px 66px;border-radius:18px;background:rgba(4,22,12,.5);border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:18px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  font:400 18px 'Russo One',sans-serif;color:var(--dark);background:radial-gradient(circle at 35% 30%,var(--gold3),var(--gold) 55%,var(--gold2))}
+.steps b{display:block;color:var(--cream);margin-bottom:2px}
+.steps span{color:var(--muted);font-size:15px}
+
+.shots-wrap{position:relative}
+.shots{display:flex;gap:14px;overflow-x:auto;padding:6px 4px 18px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--gold2) transparent}
+.shots img{flex:0 0 auto;width:min(58vw,232px);height:auto;aspect-ratio:9/16;border-radius:16px;scroll-snap-align:center;
+  box-shadow:0 0 0 1px rgba(242,199,92,.35),0 10px 26px rgba(0,0,0,.45);background:#0d3a21}
+.nav{position:absolute;top:calc(50% - 30px);width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;display:none;
+  font:700 22px/44px 'Exo 2',sans-serif;color:var(--dark);background:linear-gradient(180deg,var(--gold3),var(--gold));box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.nav.l{left:-8px}.nav.r{right:-8px}
+@media(hover:hover) and (min-width:720px){.nav{display:block}}
+
+.feats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.feat{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;background:rgba(4,22,12,.5);border:1px solid var(--line)}
+.feat img{width:64px;height:64px;flex:none;border-radius:50%;clip-path:circle(46%)}
+.feat b{display:block;color:var(--cream)}
+.feat span{color:var(--muted);font-size:14.5px;line-height:1.45}
+
+.note{max-width:720px;margin:6px auto 0;text-align:center;font-size:14px;color:var(--muted)}
+.note b{color:var(--cream)}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 34px;text-align:center;font-size:14px;color:var(--muted)}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../"><img src="../assets/otg-logo-192.png" width="34" height="34" alt="">OneTap Garage</a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="intro">
+    <img class="ic" src="img/icon-256.webp" width="112" height="112" alt="Card Mesh">
+    <h1>Card Mesh</h1>
+    <p class="tag"><span class="ru">Пасьянс ассоциаций</span><span class="en">Word association solitaire</span></p>
+    <p class="lead"><span class="ru">Карты собираются не по мастям, а по смыслу. Открывай колонки, находи золотую карту темы и собирай под ней все подходящие слова и картинки, пока не кончились ходы.</span><span class="en">Sort cards by meaning, not by suit. Open the columns, find the golden category card and stack every matching word and picture under it before you run out of moves.</span></p>
+    <div class="soon">
+      <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34d399" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#fbbf24" d="m16.6 8.8-3.2 3.2 3.2 3.2 3.7-2.1c.9-.5.9-1.8 0-2.3z"/><path fill="#60a5fa" d="M3.6 2.3c.3-.2.8-.2 1.2 0l11.8 6.5-3.2 3.2z"/><path fill="#f87171" d="m13.4 12 3.2 3.2-11.8 6.5c-.4.2-.9.2-1.2 0z"/></svg><span><small class="ru">Скоро</small><small class="en">Coming soon</small>Google Play</span></span>
+      <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="#0077ff"/><path fill="#fff" d="M8 7.2h4.6c2.3 0 3.7 1.2 3.7 3.1 0 1.4-.8 2.4-2.1 2.8l2.4 3.7h-2.5l-2.1-3.4H10V16.8H8zm2 1.7v2.9h2.5c1.1 0 1.7-.5 1.7-1.5 0-.9-.6-1.4-1.7-1.4z"/></svg><span><small class="ru">Скоро</small><small class="en">Coming soon</small>RuStore</span></span>
+    </div>
+    <ul class="chips">
+      <li><span class="ru">1000+ уровней</span><span class="en">1000+ levels</span></li>
+      <li><span class="ru">273 темы</span><span class="en">273 categories</span></li>
+      <li><span class="ru">9 языков</span><span class="en">9 languages</span></li>
+      <li><span class="ru">Без интернета</span><span class="en">Offline</span></li>
+    </ul>
+  </div>
+
+  <div class="table" id="riddle">
+    <p class="q"><span class="ru">Что общего?</span><span class="en">What do they have in common?</span></p>
+    <p class="qsub" id="qsub"></p>
+    <div class="fan" id="fan">
+      <div class="card"><img alt="" width="200" height="200"><b></b></div>
+      <div class="card"><img alt="" width="200" height="200"><b></b></div>
+      <div class="card"><img alt="" width="200" height="200"><b></b></div>
+    </div>
+    <button class="flip" id="flip" type="button" aria-live="polite">
+      <span class="in">
+        <span class="face qm"><span>?</span></span>
+        <span class="face ans"><span id="ans"></span></span>
+      </span>
+    </button>
+    <p class="hint" id="hint"><span class="ru">Подумай и нажми на золотую карту темы</span><span class="en">Think it over, then tap the golden category card</span></p>
+    <button class="again" id="again" type="button"><span class="ru">Ещё загадка</span><span class="en">Another riddle</span> ↻</button>
+  </div>
+</div>
+
+<section aria-labelledby="h-how">
+  <h2 id="h-how"><span class="ru">Как играть</span><span class="en">How to play</span></h2>
+  <p class="sub"><span class="ru">Правила как у Косынки, только вместо мастей — смысл. Пять обучающих уровней, по одному правилу на уровень.</span><span class="en">Plays like classic solitaire, but meaning replaces suits. Five tutorial levels teach one rule each.</span></p>
+  <ol class="steps">
+    <li><b class="ru">Найди золотую карту</b><b class="en">Find the golden card</b><span class="ru">Она задаёт тему: «Напитки», «Космос», «Театр» и сотни других. Поставь её на место с короной.</span><span class="en">It sets the category: Drinks, Space, Theater and hundreds more. Put it on a crown slot.</span></li>
+    <li><b class="ru">Собирай по смыслу</b><b class="en">Match by meaning</b><span class="ru">Складывай карты одной темы стопкой прямо в колонках и переноси их вместе.</span><span class="en">Stack cards of one category right in the columns and move them together.</span></li>
+    <li><b class="ru">Следи за ходами</b><b class="en">Mind your moves</b><span class="ru">Собери все темы уровня до конца счётчика. Застрял — подсказка покажет лучший ход.</span><span class="en">Complete every category before the move counter runs out. Stuck? A hint shows the best move.</span></li>
+  </ol>
+</section>
+
+<section aria-labelledby="h-shots">
+  <h2 id="h-shots"><span class="ru">Как это выглядит</span><span class="en">Screenshots</span></h2>
+  <p class="sub"><span class="ru">Зелёное сукно, золотые карты и тысячи слов и картинок.</span><span class="en">Green felt, golden cards, and thousands of words and pictures.</span></p>
+  <div class="shots-wrap">
+    <button class="nav l" type="button" data-dir="-1" aria-label="←">‹</button>
+    <div class="shots" id="shots" role="list">
+      <img role="listitem" data-src="img/shots/{l}/1.webp" width="540" height="960" alt="">
+      <img role="listitem" data-src="img/shots/{l}/2.webp" width="540" height="960" loading="lazy" alt="">
+      <img role="listitem" data-src="img/shots/{l}/3.webp" width="540" height="960" loading="lazy" alt="">
+      <img role="listitem" data-src="img/shots/{l}/4.webp" width="540" height="960" loading="lazy" alt="">
+      <img role="listitem" data-src="img/shots/{l}/5.webp" width="540" height="960" loading="lazy" alt="">
+      <img role="listitem" data-src="img/shots/{l}/6.webp" width="540" height="960" loading="lazy" alt="">
+      <img role="listitem" data-src="img/shots/{l}/7.webp" width="540" height="960" loading="lazy" alt="">
+      <img role="listitem" data-src="img/shots/{l}/8.webp" width="540" height="960" loading="lazy" alt="">
+    </div>
+    <button class="nav r" type="button" data-dir="1" aria-label="→">›</button>
+  </div>
+</section>
+
+<section aria-labelledby="h-feat">
+  <h2 id="h-feat"><span class="ru">Есть ради чего вернуться</span><span class="en">Reasons to come back</span></h2>
+  <p class="sub"><span class="ru">Спокойная разминка для ума на пару минут в дороге или на целый вечер.</span><span class="en">A calm brain teaser for a couple of minutes on the go or a whole evening.</span></p>
+  <div class="feats">
+    <div class="feat"><img src="img/feat/lvl1000.webp" width="64" height="64" alt="" loading="lazy"><div><b class="ru">1000+ уровней</b><b class="en">1000+ levels</b><span class="ru">От трёх колонок для разминки до пяти, где придётся подумать. Каждый уровень проходим.</span><span class="en">From three warm-up columns to five that make you think. Every level is solvable.</span></div></div>
+    <div class="feat"><img src="img/feat/first_win.webp" width="64" height="64" alt="" loading="lazy"><div><b class="ru">273 темы</b><b class="en">273 categories</b><span class="ru">Тысячи карт со словами и сотни с картинками: еда, спорт, космос, питомцы.</span><span class="en">Thousands of word cards and hundreds of picture cards: food, sports, space, pets.</span></div></div>
+    <div class="feat"><img src="img/feat/daily7.webp" width="64" height="64" alt="" loading="lazy"><div><b class="ru">Подарок каждый день</b><b class="en">A daily gift</b><span class="ru">Семь дней подряд, на седьмой — главный приз. Плюс цели на день.</span><span class="en">Seven days in a row with the big prize on day seven, plus daily goals.</span></div></div>
+    <div class="feat"><img src="img/feat/streak10.webp" width="64" height="64" alt="" loading="lazy"><div><b class="ru">Пламя серии</b><b class="en">Win streak flame</b><span class="ru">Королевские сундуки за победы подряд: пять сундуков, каждый богаче прежнего.</span><span class="en">Royal chests for winning in a row: five chests, each richer than the last.</span></div></div>
+    <div class="feat"><img src="img/feat/book1.webp" width="64" height="64" alt="" loading="lazy"><div><b class="ru">Книга коллекций</b><b class="en">Collection book</b><span class="ru">Собирай темы, получай очки, ранги коллекционера и награды.</span><span class="en">Collect categories to earn points, collector ranks and rewards.</span></div></div>
+    <div class="feat"><img src="img/feat/night_owl.webp" width="64" height="64" alt="" loading="lazy"><div><b class="ru">Где и когда угодно</b><b class="en">Anywhere, anytime</b><span class="ru">Без интернета и без регистрации. Прогресс хранится на телефоне и в облаке Google Play Игр.</span><span class="en">No internet and no sign-up needed. Progress is kept on the phone and in Google Play Games cloud.</span></div></div>
+  </div>
+  <p class="note" style="margin-top:26px"><span class="ru"><b>Бесплатно</b> · ролики за бонусы по желанию, иногда реклама между уровнями · покупки по желанию · играй без интернета · Android 7.1+</span><span class="en"><b>Free</b> · optional reward ads, sometimes an ad between levels · optional purchases · plays offline · Android 7.1+</span></p>
+</section>
+</main>
+
+<footer>
+  <nav>
+    <a href="privacy/"><span class="ru">Политика конфиденциальности</span><span class="en">Privacy policy</span></a>
+    <a href="../"><span class="ru">Все игры OneTap Garage</span><span class="en">All OneTap Garage games</span></a>
+    <a href="mailto:onetapgaragestudio@gmail.com">onetapgaragestudio@gmail.com</a>
+  </nav>
+  <p>© 2026 OneTap Garage. <span class="ru">Google Play — товарный знак Google LLC.</span><span class="en">Google Play is a trademark of Google LLC.</span></p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  var RIDDLES=[
+    {k:'drinks',c:['coffee','tea','cocoa'],ru:['Кофе','Чай','Какао','Напитки'],en:['Coffee','Tea','Cocoa','Drinks']},
+    {k:'space',c:['rocket','moon','astronaut'],ru:['Ракета','Луна','Космонавт','Космос'],en:['Rocket','Moon','Astronaut','Space']},
+    {k:'pets',c:['cat','dog','bowl'],ru:['Кошка','Собака','Миска','Питомцы'],en:['Cat','Dog','Bowl','Pets']},
+    {k:'sea',c:['boat','lighthouse','shell'],ru:['Лодка','Маяк','Ракушка','Море'],en:['Boat','Lighthouse','Shell','Sea']},
+    {k:'dessert',c:['cake','icecream','waffle'],ru:['Торт','Мороженое','Вафли','Десерты'],en:['Cake','Ice cream','Waffles','Desserts']}
+  ];
+  var i=0, fan=document.getElementById('fan'), flip=document.getElementById('flip'), table=document.getElementById('riddle');
+  var cards=fan.querySelectorAll('.card');
+  // preload all riddle art so swaps never flash
+  RIDDLES.forEach(function(r){r.c.forEach(function(n){new Image().src='img/cards/'+r.k+'_'+n+'.webp'})});
+  function paint(){
+    var r=RIDDLES[i], t=r[root.lang]||r.ru;
+    cards.forEach(function(c,j){var im=c.querySelector('img');im.src='img/cards/'+r.k+'_'+r.c[j]+'.webp';var b=c.querySelector('b');b.textContent=t[j];b.className=t[j].length>8?'long':''});
+    document.getElementById('qsub').textContent=t[0]+', '+t[1].toLowerCase()+', '+t[2].toLowerCase()+'…';
+    document.getElementById('ans').textContent=t[3];
+    flip.setAttribute('aria-label',flip.classList.contains('open')?t[3]:(root.lang==='ru'?'Открыть ответ':'Reveal the answer'));
+  }
+  flip.addEventListener('click',function(){
+    if(flip.classList.contains('open'))return next();
+    flip.classList.add('open');table.classList.add('done');paint();
+  });
+  function next(){
+    flip.classList.remove('open');table.classList.remove('done');fan.classList.add('swap');
+    setTimeout(function(){i=(i+1)%RIDDLES.length;paint();fan.classList.remove('swap')},320);
+  }
+  document.getElementById('again').addEventListener('click',next);
+
+  var shots=document.querySelectorAll('#shots img');
+  function setLang(l,save){
+    root.lang=l;if(save)store('lo-lang',l);
+    var t=root.getAttribute('data-title-'+l);if(t)document.title=t;
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===l))});
+    shots.forEach(function(im,j){im.src=im.getAttribute('data-src').replace('{l}',l);
+      im.alt=(l==='ru'?'Скриншот Card Mesh ':'Card Mesh screenshot ')+(j+1)});
+    paint();
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'),true)})});
+  var strip=document.getElementById('shots');
+  document.querySelectorAll('.nav').forEach(function(b){b.addEventListener('click',function(){
+    strip.scrollBy({left:(+b.getAttribute('data-dir'))*strip.clientWidth*.8,behavior:'smooth'});
+  })});
+  setLang(root.lang,false);
+})();
+</script>
+</body>
+</html>
