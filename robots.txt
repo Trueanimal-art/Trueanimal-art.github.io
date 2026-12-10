@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://trueanimal-art.github.io/sitemap.xml
+Sitemap: https://onetapgarage.ru/sitemap.xml
