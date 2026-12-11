@@ -45,6 +45,10 @@ img.hero{width:100%;border-radius:16px;margin:24px 0}
 a{color:var(--acc)}
 .gp{display:inline-block;margin:8px 0 4px}
 .gp img{width:220px;height:auto}
+.stores{display:flex;flex-wrap:wrap;gap:0 6px;align-items:center;justify-content:center}
+.rs-soon{display:inline-flex;align-items:center;gap:10px;height:57px;padding:0 18px 0 13px;box-sizing:border-box;border:1px solid rgba(255,255,255,.28);border-radius:8px;background:rgba(10,6,28,.55);text-align:left;font:600 19px/1.05 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.rs-soon small{display:block;font-size:11.5px;font-weight:500;opacity:.8;margin-bottom:2px}
+@media(max-width:480px){.gp img{width:176px}.stores{flex-wrap:nowrap;gap:0 2px}.rs-soon{height:46px;font-size:16px;padding:0 12px 0 9px;gap:8px}.rs-soon small{font-size:10px}}
 .note{font-size:14px;opacity:.75;margin-top:4px}
 .shots{display:flex;gap:12px;overflow-x:auto;padding:8px 2px 14px;margin:20px 0 8px;scroll-snap-type:x mandatory}
 .shots img{flex:0 0 auto;width:min(42vw,200px);height:auto;aspect-ratio:9/16;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.35);scroll-snap-align:center}
@@ -56,7 +60,8 @@ footer{margin-top:30px;font-size:14px;opacity:.75}
 <img class="ic" src="img/icon-256.webp" alt="Portal 66">
 <h1>Portal 66: Заправка эпох</h1>
 <p>Док Хронов открыл заправку прямо у портала во времени. Обслуживайте гостей из будущего, прокачивайте станции и прыгайте по эпохам: Ретрополис, Ржавый Рай, Неон-Сити и Долина Нила.</p>
-<a class="gp" href="https://play.google.com/store/apps/details?id=com.onetapgarage.portal66" rel="noopener"><img src="../last-orbit/img/gp-ru.png?v=2" width="646" height="250" alt="Доступно в Google Play"></a>
+<div class="stores"><a class="gp" href="https://play.google.com/store/apps/details?id=com.onetapgarage.portal66" rel="noopener"><img src="../last-orbit/img/gp-ru.png?v=2" width="646" height="250" alt="Доступно в Google Play"></a>
+<span class="rs-soon"><img src="../assets/rustore-icon.svg" width="28" height="28" alt=""><span><small>Скоро в</small>RuStore</span></span></div>
 <p class="note"><b>Бесплатно</b> · покупки по желанию · короткая реклама и бонусы за просмотр · доход идёт и без интернета · Android 7.0+</p>
 <div class="shots" role="list" aria-label="Скриншоты">
 <img role="listitem" src="img/shots/shot-1.webp" width="540" height="960" loading="lazy" alt="Скриншот Portal 66: заправка у портала">
