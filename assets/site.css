@@ -488,6 +488,10 @@ html[lang="ru"] .boss .bn { letter-spacing: .04em; }
   .gcard-art.whole + .gcard-body { margin-top: 0; padding-top: 18px; }
 }
 @media (min-width: 900px) { .gcard-art.whole::after { background: linear-gradient(90deg, transparent 88%, #070a16 100%); } }
+@font-face { font-family: 'Hematite Title'; font-weight: 600; font-display: swap; src: url(../hematite/fonts/hm-title-600.woff2) format('woff2'); }
+.hm-logo { position: absolute; z-index: 1; left: 5%; top: 8%; padding-bottom: 12px; font: 600 clamp(40px, 12.5vw, 74px)/1 'Hematite Title', 'Oswald', 'Arial Narrow', Impact, sans-serif; letter-spacing: .05em; color: #f4e3c3; text-shadow: 0 3px 10px rgba(0, 0, 0, .7), 0 0 34px rgba(214, 104, 56, .55); }
+.hm-logo::after { content: ''; position: absolute; left: 0; bottom: 0; width: 38%; height: 3px; background: #d66838; }
+@media (min-width: 900px) { .hm-logo { font-size: clamp(54px, 5.6vw, 84px); } }
 /* narrow phones (320-379 px) */
 @media (max-width: 379px) {
   .hero .btn-play, .midcta .btn-play, .final-copy .btn-play { font-size: 13px !important; letter-spacing: .02em !important; padding: 0 .6em !important; }

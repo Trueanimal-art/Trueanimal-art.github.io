@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ru"
+  data-title-ru="HEMATITE — хоррор на Марсе с поиском предметов для Android · OneTap Garage"
+  data-title-en="HEMATITE — Mars horror hidden object game for Android · OneTap Garage">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){var l,d=document.documentElement;try{l=localStorage.getItem('lo-lang')}catch(e){}var q=/[?&]lang=(ru|en)\b/.exec(location.search);if(q)l=q[1];if(l!=='ru'&&l!=='en'){var n=(navigator.languages&&navigator.languages[0])||navigator.language||'ru';l=/^(ru|be|kk)\b/i.test(n)?'ru':'en'}d.lang=l;var t=d.getAttribute('data-title-'+l);if(t)document.title=t})();</script>
+<title>HEMATITE — хоррор на Марсе с поиском предметов для Android · OneTap Garage</title>
+<meta name="description" content="HEMATITE — сюжетная игра с поиском предметов и научно-фантастический хоррор на Марсе. Рисованные сцены, головоломки на настоящей физике и шкала шума. Без рекламы и без интернета. Скоро в Google Play.">
+<link rel="canonical" href="https://onetapgarage.ru/hematite/">
+<link rel="alternate" hreflang="ru" href="https://onetapgarage.ru/hematite/">
+<link rel="alternate" hreflang="en" href="https://onetapgarage.ru/hematite/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://onetapgarage.ru/hematite/">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" as="image" href="img/station.webp" type="image/webp">
+<meta name="theme-color" content="#080404">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OneTap Garage">
+<meta property="og:url" content="https://onetapgarage.ru/hematite/">
+<meta property="og:title" content="HEMATITE — хоррор на Марсе">
+<meta property="og:description" content="Марс, 2061 год. Фонарь, ящик с инструментами и очень чуткая тишина. Поиск предметов, физические головоломки и хоррор. Скоро в Google Play.">
+<meta property="og:image" content="https://onetapgarage.ru/hematite/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HEMATITE">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HEMATITE — Mars horror">
+<meta name="twitter:description" content="Mars, 2061. A flashlight, a toolbox and a very attentive silence. A hidden object horror with real physics puzzles.">
+<meta name="twitter:image" content="https://onetapgarage.ru/hematite/img/og.jpg">
+<meta name="twitter:image:alt" content="HEMATITE">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "HEMATITE",
+  "alternateName": "HEMATITE: хоррор на Марсе",
+  "url": "https://onetapgarage.ru/hematite/",
+  "image": "https://onetapgarage.ru/hematite/img/og.jpg",
+  "genre": ["Adventure", "Hidden object", "Horror", "Science fiction"],
+  "gamePlatform": "Android",
+  "operatingSystem": "Android 7.0+",
+  "playMode": "SinglePlayer",
+  "author": { "@type": "Organization", "name": "OneTap Garage", "url": "https://onetapgarage.ru/" }
+}
+</script>
+<style>
+@font-face{font-family:'Hematite Title';font-weight:600;font-display:swap;src:url(fonts/hm-title-600.woff2) format('woff2')}
+@font-face{font-family:'Hematite Mono';font-weight:400;font-display:swap;src:url(fonts/hm-mono-400.woff2) format('woff2')}
+@font-face{font-family:'Hematite Mono';font-weight:600;font-display:swap;src:url(fonts/hm-mono-600.woff2) format('woff2')}
+@font-face{font-family:'Hematite Sans';font-weight:400;font-display:swap;src:url(fonts/hm-sans-400.woff2) format('woff2')}
+@font-face{font-family:'Hematite Sans';font-weight:600;font-display:swap;src:url(fonts/hm-sans-600.woff2) format('woff2')}
+:root{
+  color-scheme:dark;
+  --bg:#080404;--rust:#d66838;--ember:#ff9a4a;--cream:#f4e3c3;--ink:#e9dccb;--muted:#b39c88;
+  --line:rgba(214,104,56,.32);--plate:rgba(28,14,9,.72);
+  --title:'Hematite Title','Oswald','Arial Narrow',Impact,sans-serif;
+  --mono:'Hematite Mono',ui-monospace,Menlo,Consolas,monospace;
+  --sans:'Hematite Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html[lang=ru] .en,html[lang=en] .ru{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;color:var(--ink);font:400 17px/1.6 var(--sans);background:var(--bg);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--ember)}
+img{max-width:100%}
+.wrap{position:relative;max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--ember);outline-offset:4px}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,900px);display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.sky{position:absolute;inset:0;z-index:-1}
+.sky img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;display:block;transform-origin:80% 35%;animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.07)}}
+.sky::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(8,4,4,.9) 0,rgba(8,4,4,.68) 32%,transparent 58%),
+  linear-gradient(180deg,rgba(8,4,4,.55) 0,transparent 18%,transparent 66%,var(--bg) 100%)}
+.dust{position:absolute;inset:-10% 0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(1.4px 1.4px at 20px 30px,#ffb36b,transparent),radial-gradient(1.2px 1.2px at 130px 80px,#ff8a45,transparent),radial-gradient(1.6px 1.6px at 90px 170px,#ffd2a0,transparent),radial-gradient(1px 1px at 190px 140px,#ff9a4a,transparent);
+  background-size:230px 210px;animation:dust 26s linear infinite}
+@keyframes dust{to{background-position:-230px 210px}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:max(14px,env(safe-area-inset-top))}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:14px;min-height:44px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.lang{display:flex;border:1px solid var(--line);border-radius:4px;background:rgba(8,4,4,.6)}
+.lang button{all:unset;cursor:pointer;min-width:44px;min-height:42px;text-align:center;font:600 13px/42px var(--mono);color:var(--muted)}
+.lang button[aria-pressed=true]{background:var(--rust);color:#180a05}
+.lang button:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.tools{display:flex;gap:10px}
+.snd{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:42px;padding:0 13px;border:1px solid var(--line);border-radius:4px;background:rgba(8,4,4,.6);color:var(--cream);font:600 14px/1 var(--sans)}
+.snd:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.snd[aria-pressed=true]{border-color:var(--ember);color:var(--ember)}
+.snd[aria-pressed=false] .on,.snd[aria-pressed=true] .off{display:none}
+@media(max-width:479px){.snd .w{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.snd{padding:0 11px}}
+.hero .copy{margin:auto;padding-top:40px;padding-bottom:70px;width:100%}
+.copy .in{max-width:500px}
+h1{font:600 clamp(64px,9.4vw,124px)/.95 var(--title);letter-spacing:.045em;margin:0 0 20px -3px;color:var(--cream);text-shadow:0 4px 18px rgba(0,0,0,.65),0 0 60px rgba(214,104,56,.45)}
+.tag{font:400 clamp(19px,2.2vw,23px)/1.45 var(--sans);color:var(--cream);margin:0 0 14px;text-shadow:0 1px 10px #080404}
+.lead{margin:0 0 24px;color:var(--ink);text-shadow:0 1px 10px #080404}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:11px;padding:10px 18px 10px 14px;border-radius:4px;background:rgba(8,4,4,.78);border:1px solid var(--rust);color:var(--cream);font:600 17px/1.15 var(--sans)}
+.pill svg{width:26px;height:26px;flex:none}
+.pill small{display:block;font:400 12px/1.3 var(--sans);color:var(--muted);margin-bottom:1px}
+.go{display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border-radius:4px;background:var(--rust);color:#180a05;font:600 16px/1 var(--sans);text-decoration:none}
+.go:hover{background:var(--ember)}
+@media(max-width:759px){
+  .hero{min-height:0}
+  .sky{bottom:auto;height:min(118vw,62svh)}
+  .sky img{object-position:84% 50%}
+  .sky::after{background:linear-gradient(180deg,rgba(8,4,4,.6) 0,transparent 24%,transparent 52%,var(--bg) 99%)}
+  .dust{inset:0 0 auto;height:min(118vw,62svh)}
+  .hero .copy{margin:0;padding-top:calc(min(118vw,62svh) - 150px);padding-bottom:26px}
+  h1{font-size:clamp(58px,19.6vw,96px);margin-bottom:14px}
+}
+
+/* sections */
+section{padding:56px 0}
+h2{font:600 clamp(34px,5vw,56px)/1.05 var(--title);letter-spacing:.03em;text-transform:uppercase;color:var(--cream);margin:0 0 10px}
+.sub{max-width:620px;margin:0 0 24px;color:var(--muted)}
+
+/* flashlight scene */
+.scene{--lx:34%;--ly:52%;--r:175px;position:relative;aspect-ratio:16/9;max-width:max(640px,calc((100svh - 210px)*16/9));overflow:hidden;border-radius:6px;border:1px solid var(--line);background:#050302;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:crosshair}
+.room{position:absolute;top:0;bottom:0;left:50%;aspect-ratio:16/9;height:100%;transform:translateX(-50%)}
+.room>img{width:100%;height:100%;display:block;max-width:none}
+.it{all:unset;position:absolute;left:var(--x);top:var(--y);width:var(--s,5%);aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--a,0deg));cursor:crosshair;transition:opacity .5s,filter .4s}
+.it::before{content:"";position:absolute;inset:-8px}
+.it img{display:block;width:100%;height:100%;object-fit:contain;filter:brightness(.82) drop-shadow(0 4px 4px rgba(0,0,0,.7));pointer-events:none;max-width:none}
+.it.got{opacity:0;filter:brightness(3);pointer-events:none}
+.it:focus-visible{outline:2px solid var(--ember)}
+.dark{position:absolute;inset:0;pointer-events:none;transition:opacity 1.2s;
+  background:radial-gradient(circle var(--r) at var(--lx) var(--ly),transparent 0,rgba(5,3,2,.06) 48%,rgba(5,3,2,.66) 78%,rgba(5,3,2,.955) 100%)}
+.glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;transition:opacity 1.2s;
+  background:radial-gradient(circle var(--r) at var(--lx) var(--ly),rgba(255,226,170,.95),transparent 85%)}
+.scene.lit .dark{opacity:.12}.scene.lit .glow{opacity:0}
+.scene.hush .dark{background:rgba(3,2,1,.975)}.scene.hush .glow{opacity:0}
+.say{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px;pointer-events:none;opacity:0;transition:opacity .35s}
+.scene.hush .say.freeze,.scene.lit .say.done{opacity:1}
+.say b{font:600 clamp(48px,9vw,104px)/1 var(--title);letter-spacing:.08em;color:var(--cream);text-shadow:0 0 40px rgba(214,104,56,.7),0 3px 14px #000}
+.say span{font:400 17px/1.4 var(--sans);color:var(--ink);text-shadow:0 1px 8px #000}
+.say.done{align-content:end;padding-bottom:26px}
+.say.done b{font-size:clamp(30px,5vw,52px)}
+.panel{display:grid;gap:14px 28px;margin-top:14px;align-items:center}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.list li{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 7px;border-radius:4px;background:var(--plate);border:1px solid var(--line);font-size:15px;color:var(--ink);transition:opacity .3s}
+.list img{width:28px;height:28px;object-fit:contain}
+.list li.got{opacity:.5;text-decoration:line-through}
+.noise{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;font-size:15px;color:var(--muted)}
+.bar{height:10px;border-radius:2px;background:#1b0d08;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--rust),var(--ember));transition:transform .2s linear}
+.again{all:unset;cursor:pointer;justify-self:start;padding:0 18px;min-height:44px;line-height:44px;border-radius:4px;border:1px solid var(--rust);color:var(--cream);font-weight:600;font-size:15px}
+.again:hover{background:rgba(214,104,56,.18)}
+.again:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+@media(min-width:860px){.panel{grid-template-columns:1fr 190px auto}}
+@media(max-width:759px){
+  .scene{aspect-ratio:1/1.08;--r:112px;margin:0 -20px;border-radius:0;border-left:0;border-right:0}
+  .it{width:var(--ms,9%);left:var(--mx,var(--x));top:var(--my,var(--y))}
+}
+
+/* mechanics: two wide rows, text next to the thing itself */
+.mech{display:grid;gap:0;border-top:1px solid var(--line)}
+.mech li{display:grid;grid-template-columns:76px 1fr;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.mech{list-style:none;margin:0;padding:0}
+.mech img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6))}
+.mech h3{font:600 20px/1.25 var(--sans);color:var(--cream);margin:0 0 4px}
+.mech p{margin:0;color:var(--muted);max-width:60ch}
+@media(min-width:860px){.mech{grid-template-columns:1fr 1fr;column-gap:56px}.mech li{align-items:start;padding:26px 0}}
+
+/* shots */
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(50% - 50vw);padding:4px max(20px,calc(50vw - 540px)) 18px;scroll-padding:0 max(20px,calc(50vw - 540px));scrollbar-width:thin;scrollbar-color:var(--rust) transparent}
+.shots img{flex:0 0 auto;width:min(84vw,680px);height:auto;aspect-ratio:16/9;border-radius:6px;scroll-snap-align:start;box-shadow:0 0 0 1px var(--line);background:#120905}
+
+/* finale */
+.end{display:grid;gap:28px;align-items:center}
+.end .ic{width:180px;height:180px;border-radius:40px;box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(214,104,56,.25)}
+.facts{margin:0 0 22px;padding:0;list-style:none}
+.facts li{padding:5px 0 5px 20px;position:relative}
+.facts li::before{content:"";position:absolute;left:0;top:15px;width:9px;height:3px;background:var(--rust)}
+@media(min-width:760px){.end{grid-template-columns:auto 1fr;gap:56px}.end .ic{width:260px;height:260px;border-radius:58px}}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:24px 0 max(34px,env(safe-area-inset-bottom));font-size:15px;color:var(--muted)}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 24px;margin-bottom:8px}
+footer a{padding:6px 0}
+footer p{margin:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="sky" aria-hidden="true"><img src="img/station.webp" width="1536" height="1024" alt="" fetchpriority="high"></div>
+  <div class="dust" aria-hidden="true"></div>
+  <header class="wrap top" style="width:100%">
+    <a class="brand" href="../"><img src="../assets/otg-logo-192.png" width="34" height="34" alt="">OneTap Garage</a>
+    <div class="tools">
+    <button class="snd" id="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="off" d="m16 9 6 6M22 9l-6 6"/></svg><span class="w"><span class="ru">Музыка</span><span class="en">Music</span></span></button>
+    <div class="lang" role="group" aria-label="Language / Язык">
+      <button type="button" data-lang="ru" aria-pressed="false" aria-label="Русский">RU</button>
+      <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+    </div>
+    </div>
+  </header>
+  <div class="wrap copy"><div class="in">
+    <h1>HEMATITE</h1>
+    <p class="tag"><span class="ru">Хоррор на Марсе, в котором нужно искать, чинить и не шуметь.</span><span class="en">A horror game on Mars where you search, repair and keep quiet.</span></p>
+    <p class="lead"><span class="ru">2061 год. Модуль стоит у подножия чёрного склона, внизу шахта, на связи экипаж. Вы бортинженер: у вас фонарь, ящик с инструментами и очень чуткая тишина.</span><span class="en">The year is 2061. The lander stands at the foot of a black slope, the mine lies below, the crew is on the radio. You are the flight engineer, with a flashlight, a toolbox and a very attentive silence.</span></p>
+    <div class="row">
+      <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34d399" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#fbbf24" d="m16.6 8.8-3.2 3.2 3.2 3.2 3.7-2.1c.9-.5.9-1.8 0-2.3z"/><path fill="#60a5fa" d="M3.6 2.3c.3-.2.8-.2 1.2 0l11.8 6.5-3.2 3.2z"/><path fill="#f87171" d="m13.4 12 3.2 3.2-11.8 6.5c-.4.2-.9.2-1.2 0z"/></svg><span><small><span class="ru">Скоро в</span><span class="en">Coming soon to</span></small>Google Play</span></span>
+      <a class="go" href="#light"><span class="ru">Включить фонарь</span><span class="en">Turn on the flashlight</span></a>
+    </div>
+  </div></div>
+</div>
+
+<main>
+<section id="light" aria-labelledby="h-light">
+  <div class="wrap">
+    <h2 id="h-light"><span class="ru">Посветите сами</span><span class="en">Try the flashlight</span></h2>
+    <p class="sub"><span class="ru">В кают-компании темно, а экипажу нужны пять вещей. Ведите лучом и нажимайте на находки. Лишние нажатия слышно.</span><span class="en">The wardroom is dark and the crew needs five things. Move the beam and tap what you find. Careless taps make noise.</span></p>
+    <div class="scene" id="scene">
+      <div class="room" id="room"><img src="img/cabin.webp" width="1600" height="900" alt="" loading="lazy" draggable="false"></div>
+      <div class="glow"></div><div class="dark"></div>
+      <div class="say freeze" aria-hidden="true"><b><span class="ru" style="font:inherit;color:inherit">ЗАМРИ</span><span class="en" style="font:inherit;color:inherit">FREEZE</span></b><span class="ru">Не двигайтесь, пока не станет тихо.</span><span class="en">Hold still until it goes quiet.</span></div>
+      <div class="say done" aria-hidden="true"><b><span class="ru" style="font:inherit;color:inherit">УКЛАДКА СОБРАНА</span><span class="en" style="font:inherit;color:inherit">KIT COMPLETE</span></b></div>
+    </div>
+    <div class="panel">
+      <ul class="list" id="list"></ul>
+      <div class="noise"><span id="nl"><span class="ru">Шум</span><span class="en">Noise</span></span><div class="bar" aria-hidden="true"><i id="nb"></i></div></div>
+      <button class="again" id="again" type="button"><span class="ru">Начать заново</span><span class="en">Start over</span></button>
+    </div>
+    <p id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-mech">
+  <div class="wrap">
+    <h2 id="h-mech"><span class="ru">Что вас ждёт внизу</span><span class="en">What waits below</span></h2>
+    <p class="sub"><span class="ru">Пугает не то, что выпрыгивает из темноты, а то, что слышно в эфире и не видно в луче фонаря.</span><span class="en">What frightens you is not what jumps out of the dark, but what you hear on the radio and cannot see in the beam.</span></p>
+    <ul class="mech">
+      <li><img src="img/items/flashlight.webp" width="76" height="76" alt="" loading="lazy"><div><h3><span class="ru">Поиск в полумраке</span><span class="en">Searching in the half-light</span></h3><p><span class="ru">Рисованные сцены: модуль, склоны, шахта. Находите инструменты и собирайте из находок то, что нужно.</span><span class="en">Hand-drawn scenes: the lander, the slopes, the mine. Find tools and combine them into what you need.</span></p></div></li>
+      <li><img src="img/items/mz3.webp" width="76" height="76" alt="" loading="lazy"><div><h3><span class="ru">Головоломки на настоящей физике</span><span class="en">Puzzles built on real physics</span></h3><p><span class="ru">Частоты, схемы питания, магнетизм. Музыкальный слух не нужен: у каждого звука есть видимая подсказка.</span><span class="en">Frequencies, power circuits, magnetism. No musical ear required: every sound has a visual cue.</span></p></div></li>
+      <li><img src="img/items/fuses40.webp" width="76" height="76" alt="" loading="lazy"><div><h3><span class="ru">Шум как опасность</span><span class="en">Noise is danger</span></h3><p><span class="ru">Ошибки и техника заполняют шкалу шума. Когда она на пределе, погасите ток и выровняйте дыхание.</span><span class="en">Mistakes and machinery fill the noise meter. When it peaks, cut the power and steady your breathing.</span></p></div></li>
+      <li><img src="img/items/water.webp" width="76" height="76" alt="" loading="lazy"><div><h3><span class="ru">Запасы только убывают</span><span class="en">Supplies only go down</span></h3><p><span class="ru">Кислорода становится меньше по сюжету, но умереть по таймеру нельзя. Ошибка откатывает не больше чем на полторы минуты.</span><span class="en">Oxygen drops as the story goes, but you can never die on a timer. A mistake sets you back a minute and a half at most.</span></p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="h-shots">
+  <div class="wrap">
+    <h2 id="h-shots"><span class="ru">Кадры из пролога</span><span class="en">From the prologue</span></h2>
+    <p class="sub"><span class="ru">Дальше не показываем: лучше увидеть самому.</span><span class="en">We stop here: the rest is better seen first-hand. The screenshots show the Russian version.</span></p>
+    <div class="shots" id="shots" tabindex="0" role="region" aria-labelledby="h-shots">
+      <img src="img/shots/1.webp" width="1120" height="630" loading="lazy" data-ru="Кают-компания корабля: поиск предметов" data-en="The ship's wardroom: searching for items" alt="">
+      <img src="img/shots/2.webp" width="1120" height="630" loading="lazy" data-ru="Комикс-панель: экипаж за ужином" data-en="Comic panel: the crew at dinner" alt="">
+      <img src="img/shots/3.webp" width="1120" height="630" loading="lazy" data-ru="Комикс-панель: зонд на Марсе" data-en="Comic panel: a probe on Mars" alt="">
+      <img src="img/shots/4.webp" width="1120" height="630" loading="lazy" data-ru="Комикс-панель: вход в шахту" data-en="Comic panel: a mine entrance" alt="">
+      <img src="img/shots/5.webp" width="1120" height="630" loading="lazy" data-ru="Комикс-панель: карьер на закате" data-en="Comic panel: a quarry at sunset" alt="">
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-end">
+  <div class="wrap end">
+    <img class="ic" src="img/icon-mars.webp" width="256" height="256" alt="" loading="lazy">
+    <div>
+      <h2 id="h-end"><span class="ru">Наушники и темнота</span><span class="en">Headphones, lights off</span></h2>
+      <ul class="facts">
+        <li><span class="ru">Пролог, 12 сцен в трёх актах и финал. Около 30 головоломок и заданий.</span><span class="en">A prologue, 12 scenes in three acts and a finale. About 30 puzzles and tasks.</span></li>
+        <li><span class="ru">Пролог и первый акт бесплатно. Второй и третий открываются разовой покупкой, без подписки.</span><span class="en">The Prologue and Act I are free. Acts II and III unlock with a one-time purchase, no subscription.</span></li>
+        <li><span class="ru">Без рекламы, без регистрации и без интернета.</span><span class="en">No ads, no sign-up, plays offline.</span></li>
+        <li><span class="ru">Телефоны и планшеты, Android 7.0 и новее, альбомный экран.</span><span class="en">Phones and tablets, Android 7.0 or newer, landscape screen.</span></li>
+        <li><span class="ru">16+: сцены напряжения, мерцание света, пугающие звуки. Без крови в кадре.</span><span class="en">16+: tense scenes, flickering light, frightening sounds. No blood on screen.</span></li>
+        <li class="en">The story text is in Russian for now. The interface and puzzles are also in English; a full translation is in progress.</li>
+      </ul>
+      <p style="margin:0"><span class="ru">Идёт закрытый тест в Google Play. Вопросы и предложения: </span><span class="en">A closed test is running on Google Play. Questions and ideas: </span><a href="mailto:onetapgaragestudio@gmail.com">onetapgaragestudio@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Links">
+    <a href="../"><span class="ru">Все игры OneTap Garage</span><span class="en">All OneTap Garage games</span></a>
+    <a href="privacy/"><span class="ru">Политика конфиденциальности</span><span class="en">Privacy policy</span></a>
+  </nav>
+  <p>© 2026 OneTap Garage. <span class="ru">Google Play — товарный знак Google LLC.</span><span class="en">Google Play is a trademark of Google LLC.</span></p>
+</div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement,$=function(i){return document.getElementById(i)};
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var scene=$('scene'),room=$('room'),list=$('list'),nb=$('nb'),live=$('live');
+  // x,y: desktop place in % of the room; mx,my: phone place (the phone shows the middle of the room)
+  var ITEMS=[
+    {k:'tape',ru:'Изолента',en:'Tape',x:60.5,y:58.6,s:4.2,a:0,ms:6.8},
+    {k:'wrench12',ru:'Ключ на 12',en:'Wrench',x:23.5,y:68.5,s:5,a:28,mx:30,my:68,ms:8},
+    {k:'multimeter',ru:'Мультиметр',en:'Multimeter',x:33,y:89,s:6,a:-14,mx:37,my:89,ms:8.6},
+    {k:'rook',ru:'Ладья',en:'Chess rook',x:6.6,y:14.2,s:4,a:0,mx:40.5,my:57.5,ms:6},
+    {k:'spoon',ru:'Ложка',en:'Spoon',x:70,y:68.6,s:4.6,a:8,mx:68,my:68.6,ms:7.5}
+  ];
+  var found=0,noise=0,hush=false,hushEnd=0,hushCap=0,touched=false,visible=false,raf=0,last=0;
+  var L={x:.34,y:.52},T={x:.34,y:.52};
+  function tr(o){return o[root.lang]||o.ru}
+  ITEMS.forEach(function(o){
+    var b=document.createElement('button');b.type='button';b.className='it';
+    b.style.cssText='--x:'+o.x+'%;--y:'+o.y+'%;--s:'+o.s+'%;--a:'+o.a+'deg;--ms:'+o.ms+'%'+(o.mx?';--mx:'+o.mx+'%;--my:'+o.my+'%':'');
+    b.innerHTML='<img src="img/items/'+o.k+'.webp" alt="" draggable="false">';
+    b.addEventListener('click',function(e){e.stopPropagation();
+      if(hush)return;
+      var p=center(b);
+      if(e.detail&&e.pointerType!=='mouse'&&dist(p)>radius()*.85){T=p;touched=true;wake();return} // tapped in the dark: the beam goes there first
+      take(o)});
+    b.addEventListener('focus',function(){if(b.matches(':focus-visible')){T=center(b);touched=true;wake()}});
+    room.appendChild(b);o.b=b;
+    var li=document.createElement('li');li.innerHTML='<img src="img/items/'+o.k+'.webp" width="28" height="28" alt=""><span></span>';
+    list.appendChild(li);o.li=li;
+  });
+  function box(){return scene.getBoundingClientRect()}
+  function center(b){var r=b.getBoundingClientRect(),s=box();return{x:(r.left+r.width/2-s.left)/s.width,y:(r.top+r.height/2-s.top)/s.height}}
+  function radius(){return parseFloat(getComputedStyle(scene).getPropertyValue('--r'))}
+  function dist(p){var s=box();return Math.hypot((p.x-L.x)*s.width,(p.y-L.y)*s.height)}
+  function at(e){var s=box();return{x:(e.clientX-s.left)/s.width,y:(e.clientY-s.top)/s.height}}
+  function take(o){if(o.got)return;o.got=true;found++;o.b.classList.add('got');o.b.tabIndex=-1;o.li.classList.add('got');
+    live.textContent=tr(o)+': '+found+'/'+ITEMS.length;
+    if(found===ITEMS.length){scene.classList.add('lit');noise=0;live.textContent=root.lang==='ru'?'Укладка собрана':'Kit complete'}}
+  function bump(){noise=Math.min(100,noise+34);wake();
+    if(noise>=100){hush=true;hushEnd=performance.now()+2400;hushCap=performance.now()+7000;scene.classList.add('hush');
+      live.textContent=root.lang==='ru'?'Замри. Не двигайтесь.':'Freeze. Hold still.'}}
+  scene.addEventListener('pointermove',function(e){
+    if(hush){if(Math.abs(e.movementX)+Math.abs(e.movementY)>2)hushEnd=Math.min(hushCap,performance.now()+2400);return}
+    T=at(e);touched=true;wake()});
+  scene.addEventListener('click',function(e){
+    if(hush||scene.classList.contains('lit'))return;
+    var p=at(e),near=dist(p)<radius()*.6;T=p;touched=true;wake();if(near)bump()});
+  function wake(){if(!raf&&visible){last=performance.now();raf=requestAnimationFrame(tick)}}
+  function tick(t){
+    var dt=Math.min(.25,(t-last)/1000);last=t;raf=0;
+    if(!touched&&!calm){T={x:.5+.27*Math.sin(t/2300),y:.56+.2*Math.sin(t/1500+1)}} // the beam wanders until someone takes it
+    var k=1-Math.exp(-dt*(touched?14:3));L.x+=(T.x-L.x)*k;L.y+=(T.y-L.y)*k;
+    scene.style.setProperty('--lx',(L.x*100).toFixed(2)+'%');scene.style.setProperty('--ly',(L.y*100).toFixed(2)+'%');
+    if(hush){if(t>=hushEnd||t>=hushCap){hush=false;noise=0;scene.classList.remove('hush');live.textContent=root.lang==='ru'?'Тихо':'Quiet'}}
+    else noise=Math.max(0,noise-dt*7);
+    nb.style.transform='scaleX('+(noise/100).toFixed(3)+')';
+    var moving=Math.abs(T.x-L.x)+Math.abs(T.y-L.y)>.0008;
+    if(visible&&(moving||noise>0||hush||(!touched&&!calm)))raf=requestAnimationFrame(tick);
+  }
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting;wake()},{threshold:.05}).observe(scene);else{visible=true;wake()}
+  $('again').addEventListener('click',function(){found=0;noise=0;hush=false;scene.classList.remove('lit','hush');
+    ITEMS.forEach(function(o){o.got=false;o.b.classList.remove('got');o.b.tabIndex=0;o.li.classList.remove('got')});live.textContent='';wake()});
+
+  var snd=$('snd'),au=null,fade=0;
+  function vol(to,end){clearInterval(fade);fade=setInterval(function(){var v=au.volume+(to>au.volume?.03:-.06);
+    if((to>au.volume&&v>=to)||(to<=au.volume&&v<=to)){v=to;clearInterval(fade);if(end)end()}au.volume=Math.max(0,Math.min(1,v))},60)}
+  function music(on){snd.setAttribute('aria-pressed',String(on));
+    if(on){if(!au){au=new Audio('audio/menu.m4a');au.loop=true;au.volume=0}
+      var p=au.play();if(p)p.catch(function(){snd.setAttribute('aria-pressed','false')});vol(.9)}
+    else if(au)vol(0,function(){au.pause()})}
+  snd.addEventListener('click',function(){music(snd.getAttribute('aria-pressed')!=='true')});
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&au&&!au.paused){clearInterval(fade);au.pause();snd.setAttribute('aria-pressed','false')}});
+
+  function setLang(l,save){
+    root.lang=l;if(save)try{localStorage.setItem('lo-lang',l)}catch(e){}
+    var t=root.getAttribute('data-title-'+l);if(t)document.title=t;
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===l))});
+    document.querySelectorAll('#shots img').forEach(function(i){i.alt=i.getAttribute('data-'+l)});
+    ITEMS.forEach(function(o){o.b.setAttribute('aria-label',tr(o));o.li.lastChild.textContent=tr(o)});
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'),true)})});
+  setLang(root.lang,false);
+})();
+</script>
+</body>
+</html>
