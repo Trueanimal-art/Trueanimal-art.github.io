@@ -128,6 +128,7 @@ h2{font:600 clamp(34px,5vw,56px)/1.05 var(--title);letter-spacing:.03em;text-tra
 .it{all:unset;position:absolute;left:var(--x);top:var(--y);width:var(--s,5%);aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--a,0deg));cursor:crosshair;transition:opacity .5s,filter .4s}
 .it::before{content:"";position:absolute;inset:-8px}
 .it img{display:block;width:100%;height:100%;object-fit:contain;filter:brightness(.82) drop-shadow(0 4px 4px rgba(0,0,0,.7));pointer-events:none;max-width:none}
+.room:not(.ready) .it{opacity:0}
 .it.got{opacity:0;filter:brightness(3);pointer-events:none}
 .it:focus-visible{outline:2px solid var(--ember)}
 .dark{position:absolute;inset:0;pointer-events:none;transition:opacity 1.2s;
@@ -217,7 +218,7 @@ footer p{margin:0}
     <h2 id="h-light"><span class="ru">Посветите сами</span><span class="en">Try the flashlight</span></h2>
     <p class="sub"><span class="ru">В кают-компании темно, а экипажу нужны пять вещей. Ведите лучом и нажимайте на находки. Лишние нажатия слышно.</span><span class="en">The wardroom is dark and the crew needs five things. Move the beam and tap what you find. Careless taps make noise.</span></p>
     <div class="scene" id="scene">
-      <div class="room" id="room"><img src="img/cabin.webp" width="1600" height="900" alt="" loading="lazy" draggable="false"></div>
+      <div class="room" id="room"><img src="img/cabin.webp" width="1600" height="900" alt="" draggable="false"></div>
       <div class="glow"></div><div class="dark"></div>
       <div class="say freeze" aria-hidden="true"><b><span class="ru" style="font:inherit;color:inherit">ЗАМРИ</span><span class="en" style="font:inherit;color:inherit">FREEZE</span></b><span class="ru">Не двигайтесь, пока не станет тихо.</span><span class="en">Hold still until it goes quiet.</span></div>
       <div class="say done" aria-hidden="true"><b><span class="ru" style="font:inherit;color:inherit">УКЛАДКА СОБРАНА</span><span class="en" style="font:inherit;color:inherit">KIT COMPLETE</span></b></div>
@@ -315,6 +316,7 @@ footer p{margin:0}
     var li=document.createElement('li');li.innerHTML='<img src="img/items/'+o.k+'.webp" width="28" height="28" alt=""><span></span>';
     list.appendChild(li);o.li=li;
   });
+  var bg=room.querySelector('img');function ready(){room.classList.add('ready')}if(bg.complete)ready();else{bg.onload=ready;bg.onerror=ready}
   function box(){return scene.getBoundingClientRect()}
   function center(b){var r=b.getBoundingClientRect(),s=box();return{x:(r.left+r.width/2-s.left)/s.width,y:(r.top+r.height/2-s.top)/s.height}}
   function radius(){return parseFloat(getComputedStyle(scene).getPropertyValue('--r'))}
