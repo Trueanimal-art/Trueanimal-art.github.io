@@ -467,11 +467,12 @@ html[lang="ru"] .boss .bn { letter-spacing: .04em; }
   .gcard-body .rs-soon { height: 43px; padding: 0 11px 0 9px; gap: 8px; font-size: 16px; }
   .gcard-body .rs-soon img { width: 25px; height: 25px; }
   .gcard-body .rs-soon small { font-size: 10px; white-space: nowrap; }
-  /* HEMATITE key art: whole frame, the crew stays clear of the text */
+  /* HEMATITE key art: whole frame, clear of the text */
   .gcard-art.whole { aspect-ratio: 3 / 2; }
   .gcard-art.whole::after { background: linear-gradient(180deg, transparent 90%, #070a16 100%); }
   .gcard-art.whole + .gcard-body { margin-top: 0; padding-top: 18px; }
 }
+@media (min-width: 900px) { .gcard-art.whole::after { background: linear-gradient(90deg, transparent 88%, #070a16 100%); } }
 /* banner cards (store feature graphics with text: never crop) */
 .gcard-art.banner { aspect-ratio: 1024 / 500; }
 .gcard-art.banner img { object-fit: cover; object-position: 50% 50%; }
