@@ -157,7 +157,21 @@ html[lang="ru"] .h2 { letter-spacing: .02em; }
 .foot-links a { color: var(--text); text-decoration: none; font-weight: 600; letter-spacing: .04em; border-bottom: 1px solid rgba(127, 246, 255, .35); padding: 6px 0; }
 .foot-links a:hover { color: var(--cyan); }
 .legal { color: #6f8399; font-size: 13.5px; line-height: 1.5; }
-@media (min-width: 900px) { .foot .wrap { grid-template-columns: 1fr auto; align-items: center; } .legal { grid-column: 1 / -1; } }
+.foot-brand img { flex: none; }
+.foot-mail { justify-self: start; color: var(--text); text-decoration: none; font-weight: 600; letter-spacing: .04em; border-bottom: 1px solid rgba(127, 246, 255, .35); padding: 6px 0; }
+.foot-mail:hover { color: var(--cyan); }
+.foot-games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 18px; }
+.foot-games .fg-name { display: block; color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: .04em; padding: 4px 0; }
+.foot-games a:not(.fg-name) { display: inline-block; color: var(--muted); text-decoration: none; font-size: 14px; line-height: 1.35; padding: 4px 0; }
+.foot-games a:hover { color: var(--cyan); }
+/* the brand keeps its own width, the links take what is left and wrap */
+@media (min-width: 900px) {
+  .foot .wrap { grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 28px 48px; }
+  .foot-links { justify-content: flex-end; }
+  .foot-mail { justify-self: end; }
+  .foot-games { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .legal { grid-column: 1 / -1; }
+}
 
 /* ---------- motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -264,7 +278,7 @@ html[lang="ru"] .stat span { letter-spacing: .1em; font-size: 13.5px; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 /* arsenal: the nine guns, each on its own glowing pedestal card */
-.guns { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.guns { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .gun { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 14px 4px 14px;
   background: radial-gradient(ellipse 75% 50% at 50% 68%, color-mix(in srgb, var(--c) 30%, transparent), transparent 72%), linear-gradient(180deg, rgba(14, 24, 44, .88), rgba(5, 9, 19, .94));
   border: 1px solid color-mix(in srgb, var(--c) 38%, transparent); clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
@@ -286,9 +300,10 @@ html[lang="ru"] .gun > span { letter-spacing: .03em; }
 .chip i { width: 8px; height: 8px; transform: rotate(45deg); background: var(--c, var(--cyan)); box-shadow: 0 0 8px var(--c, var(--cyan)); }
 
 /* features: 6 compact cards + one wide accent block */
-.feats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.feats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .feat { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 16px 14px; background: linear-gradient(160deg, rgba(16, 30, 54, .85), rgba(6, 10, 22, .9)); border: 1px solid rgba(127, 246, 255, .16);
   clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); transition: transform .3s, border-color .3s; }
+.feat h3, .feat p { overflow-wrap: break-word; }
 .feat:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 60%, transparent); }
 .ic { width: 64px; height: 64px; flex: none; background: url(../last-orbit/img/icons.webp) calc(var(--n) * -64px) 0 / 640px 64px no-repeat; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--c) 65%, transparent)); transition: transform .4s; }
 .feat .ic { width: 48px; height: 48px; background-size: 480px 48px; background-position: calc(var(--n) * -48px) 0; margin-bottom: 4px; }
@@ -473,6 +488,18 @@ html[lang="ru"] .boss .bn { letter-spacing: .04em; }
   .gcard-art.whole + .gcard-body { margin-top: 0; padding-top: 18px; }
 }
 @media (min-width: 900px) { .gcard-art.whole::after { background: linear-gradient(90deg, transparent 88%, #070a16 100%); } }
+/* narrow phones (320-379 px) */
+@media (max-width: 379px) {
+  .hero .btn-play, .midcta .btn-play, .final-copy .btn-play { font-size: 13px !important; letter-spacing: .02em !important; padding: 0 .6em !important; }
+  .feat { padding: 14px 11px; }
+  .feat h3 { font-size: 13.5px; letter-spacing: 0; }
+  .top { gap: 8px; padding-left: 12px; padding-right: 12px; }
+  .brand { font-size: 13px; letter-spacing: .1em; gap: 8px; }
+  .gun > span { font-size: clamp(9px, 2.9vw, 11px); letter-spacing: 0; }
+  .big23 { gap: 12px; }
+  .big23 b { font-size: 78px; }
+  .big23 .h2 { font-size: 22px; min-width: 0; }
+}
 /* banner cards (store feature graphics with text: never crop) */
 .gcard-art.banner { aspect-ratio: 1024 / 500; }
 .gcard-art.banner img { object-fit: cover; object-position: 50% 50%; }
