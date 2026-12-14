@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>(function(){var l,d=document.documentElement;try{l=localStorage.getItem('lo-lang')}catch(e){}var q=/[?&]lang=(ru|en)\b/.exec(location.search);if(q)l=q[1];if(l!=='ru'&&l!=='en'){var n=(navigator.languages&&navigator.languages[0])||navigator.language||'ru';l=/^(ru|be|kk)\b/i.test(n)?'ru':'en'}d.lang=l;var t=d.getAttribute('data-title-'+l);if(t)document.title=t})();</script>
 <title>Card Mesh — пасьянс ассоциаций для Android · OneTap Garage</title>
-<meta name="description" content="Card Mesh — пасьянс ассоциаций и игра в слова без интернета: карты собираются не по мастям, а по смыслу. 1000+ уровней, 273 темы, 9 языков. Скоро в Google Play и RuStore.">
+<meta name="description" content="Card Mesh — пасьянс ассоциаций и игра в слова без интернета: карты собираются не по мастям, а по смыслу. 1000+ уровней, 273 темы, 9 языков. Бесплатно в Google Play, скоро в RuStore.">
 <link rel="canonical" href="https://onetapgarage.ru/card-mesh/">
 <link rel="alternate" hreflang="ru" href="https://onetapgarage.ru/card-mesh/">
 <link rel="alternate" hreflang="en" href="https://onetapgarage.ru/card-mesh/?lang=en">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="OneTap Garage">
 <meta property="og:url" content="https://onetapgarage.ru/card-mesh/">
 <meta property="og:title" content="Card Mesh — пасьянс ассоциаций">
-<meta property="og:description" content="Кофе, чай, какао — что общего? Пасьянс в слова без интернета: 1000+ уровней, 273 темы. Скоро в Google Play и RuStore.">
+<meta property="og:description" content="Кофе, чай, какао — что общего? Пасьянс в слова без интернета: 1000+ уровней, 273 темы. Бесплатно в Google Play.">
 <meta property="og:image" content="https://onetapgarage.ru/card-mesh/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -42,6 +42,9 @@
   "applicationCategory": "GameApplication",
   "genre": "Card",
   "operatingSystem": "Android 7.1+",
+  "installUrl": "https://play.google.com/store/apps/details?id=com.onetapgarage.cardmesh",
+  "sameAs": ["https://play.google.com/store/apps/details?id=com.onetapgarage.cardmesh"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "url": "https://play.google.com/store/apps/details?id=com.onetapgarage.cardmesh" },
   "inLanguage": ["ru", "en", "es", "pt", "fr", "de", "it", "tr", "id"],
   "author": { "@type": "Organization", "name": "OneTap Garage", "url": "https://onetapgarage.ru/" }
 }
@@ -107,6 +110,9 @@ h1{font:400 clamp(40px,7vw,60px)/1.02 'Russo One',sans-serif;margin:18px 0 6px;l
   background:rgba(4,20,11,.55);border:1px solid var(--line);font:700 14px/1.15 'Exo 2',sans-serif;color:var(--cream)}
 .pill small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
 .pill svg{width:24px;height:24px;flex:none}
+/* official Google Play badge, unaltered; the PNG carries its own clear space */
+.gp{display:inline-block;line-height:0;margin:-9px -9px}
+.gp img{height:66px;width:auto}
 .chips{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 @media(min-width:880px){.chips{justify-content:flex-start}}
 .chips li{padding:6px 12px;border-radius:999px;font-size:14px;font-weight:700;color:var(--gold3);
@@ -205,7 +211,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margi
     <p class="tag"><span class="ru">Пасьянс ассоциаций</span><span class="en">Word association solitaire</span></p>
     <p class="lead"><span class="ru">Карты собираются не по мастям, а по смыслу. Открывай колонки, находи золотую карту темы и собирай под ней все подходящие слова и картинки, пока не кончились ходы.</span><span class="en">Sort cards by meaning, not by suit. Open the columns, find the golden category card and stack every matching word and picture under it before you run out of moves.</span></p>
     <div class="soon">
-      <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34d399" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#fbbf24" d="m16.6 8.8-3.2 3.2 3.2 3.2 3.7-2.1c.9-.5.9-1.8 0-2.3z"/><path fill="#60a5fa" d="M3.6 2.3c.3-.2.8-.2 1.2 0l11.8 6.5-3.2 3.2z"/><path fill="#f87171" d="m13.4 12 3.2 3.2-11.8 6.5c-.4.2-.9.2-1.2 0z"/></svg><span><small class="ru">Скоро</small><small class="en">Coming soon</small>Google Play</span></span>
+      <a class="gp" href="https://play.google.com/store/apps/details?id=com.onetapgarage.cardmesh" rel="noopener"><img class="ru" src="../last-orbit/img/gp-ru.png?v=2" width="646" height="250" alt="Доступно в Google Play"><img class="en" src="../last-orbit/img/gp-en.png" width="646" height="250" alt="Get it on Google Play"></a>
       <span class="pill"><img src="../assets/rustore-icon.svg" width="24" height="24" alt=""><span><small class="ru">Скоро</small><small class="en">Coming soon</small>RuStore</span></span>
     </div>
     <ul class="chips">
