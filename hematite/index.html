@@ -185,6 +185,7 @@ h2{font:600 clamp(34px,5vw,56px)/1.05 var(--title);letter-spacing:.03em;text-tra
 @media(min-width:860px){.mech{grid-template-columns:1fr 1fr;column-gap:56px}.mech li{align-items:start;padding:26px 0}}
 
 /* shots */
+.trailer{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;box-shadow:0 0 0 1px var(--line);background:#120905}
 .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(50% - 50vw);padding:4px max(20px,calc(50vw - 540px)) 18px;scroll-padding:0 max(20px,calc(50vw - 540px));scrollbar-width:thin;scrollbar-color:var(--rust) transparent}
 .shots img{flex:0 0 auto;width:min(84vw,680px);height:auto;aspect-ratio:16/9;border-radius:6px;scroll-snap-align:start;box-shadow:0 0 0 1px var(--line);background:#120905}
 
@@ -258,6 +259,15 @@ footer p{margin:0}
       <li><img src="img/items/fuses40.webp" width="76" height="76" alt="" loading="lazy"><div><h3><span class="ru">Шум как опасность</span><span class="en">Noise is danger</span></h3><p><span class="ru">Ошибки и техника заполняют шкалу шума. Когда она на пределе, погасите ток и выровняйте дыхание.</span><span class="en">Mistakes and machinery fill the noise meter. When it peaks, cut the power and steady your breathing.</span></p></div></li>
       <li><img src="img/items/water.webp" width="76" height="76" alt="" loading="lazy"><div><h3><span class="ru">Запасы только убывают</span><span class="en">Supplies only go down</span></h3><p><span class="ru">Кислорода становится меньше по сюжету, но умереть по таймеру нельзя. Ошибка откатывает не больше чем на полторы минуты.</span><span class="en">Oxygen drops as the story goes, but you can never die on a timer. A mistake sets you back a minute and a half at most.</span></p></div></li>
     </ul>
+  </div>
+</section>
+
+<section aria-labelledby="h-trailer">
+  <div class="wrap">
+    <h2 id="h-trailer"><span class="ru">Трейлер</span><span class="en">Trailer</span></h2>
+    <p class="sub"><span class="ru">33 секунды настоящих кадров из пролога. Лучше со звуком.</span><span class="en">33 seconds of real prologue footage. Best with sound on.</span></p>
+    <video class="trailer ru" controls playsinline preload="none" poster="video/poster-ru.webp" width="1280" height="720"><source src="video/trailer-ru.mp4" type="video/mp4"></video>
+    <video class="trailer en" controls playsinline preload="none" poster="video/poster-en.webp" width="1280" height="720"><source src="video/trailer-en.mp4" type="video/mp4"></video>
   </div>
 </section>
 
