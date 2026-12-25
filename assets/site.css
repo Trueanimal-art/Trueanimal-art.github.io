@@ -169,7 +169,7 @@ html[lang="ru"] .h2 { letter-spacing: .02em; }
   .foot .wrap { grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 28px 48px; }
   .foot-links { justify-content: flex-end; }
   .foot-mail { justify-self: end; }
-  .foot-games { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .foot-games { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .legal { grid-column: 1 / -1; }
 }
 
@@ -275,7 +275,8 @@ html[lang="ru"] .stat span { letter-spacing: .1em; font-size: 13.5px; }
 @keyframes ring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
 .vlabel { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 18px 14px; background: linear-gradient(0deg, rgba(0, 0, 0, .8), transparent); font: 700 14px/1.2 var(--display); letter-spacing: .16em; text-transform: uppercase; color: #dff9ff; text-align: left; }
 .vlabel small { display: block; margin-top: 4px; font: 600 13px/1.2 var(--body); letter-spacing: .06em; text-transform: none; color: var(--muted); }
-.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
+.video > button[hidden] { display: none; }
 
 /* arsenal: the nine guns, each on its own glowing pedestal card */
 .guns { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -428,7 +429,7 @@ html[lang="ru"] .boss .bn { letter-spacing: .04em; }
 @supports not (offset-path: ellipse(50% 50% at 50% 50%)) { .orbit-ring::after { display: none; } }
 @keyframes orbitDot { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 .gcard { position: relative; max-width: var(--max); margin: 0 auto; overflow: hidden; border: 1px solid rgba(127, 246, 255, .3); background: #070a16; box-shadow: 0 40px 90px rgba(0, 0, 0, .6), 0 0 60px rgba(127, 246, 255, .12); }
-.gcard-art { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+.gcard-art { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
 .gcard-art img { width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
 .gcard:hover .gcard-art img { transform: scale(1.05); }
 .gcard-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, #070a16 100%); }
@@ -476,6 +477,9 @@ html[lang="ru"] .boss .bn { letter-spacing: .04em; }
 .lost .cta { justify-content: center; margin-top: 8px; }
 
 @media (max-width: 899px) {
+  .gcard-body .kick, html[lang="ru"] .gcard-body .kick { font-size: 12px; letter-spacing: .08em; white-space: nowrap; text-shadow: 0 1px 6px #000, 0 0 12px #000; }
+  .gcard-body { margin-top: 0; padding-top: 18px; }
+  .btn-ghost { font-size: 14px; letter-spacing: .05em; line-height: 1.25; }
   .gcard-body .stores { flex-wrap: nowrap; gap: 8px; }
   .gcard-body .gp img { height: 64px; }
   .gcard-body .rs img { height: 43px; }
@@ -511,3 +515,23 @@ html[lang="ru"] .boss .bn { letter-spacing: .04em; }
 .gcard:hover .gcard-art.banner img { transform: none; }
 .banner-card .gcard-body { margin-top: 0; padding-top: 22px; }
 @media (min-width: 900px) { .gcard-art.banner { aspect-ratio: 1024 / 500; min-height: 0; align-self: center; } .banner-card .gcard-body { padding-top: 28px; } }
+
+/* LAST ORBIT: Boss Arena tile */
+.arena { position: relative; overflow: hidden; min-height: 230px; display: flex; align-items: flex-end; border: 1px solid rgba(211, 90, 255, .4); clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
+.arena img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.arena > div { position: relative; width: 100%; padding: 70px 18px 18px; background: linear-gradient(180deg, transparent, rgba(6, 3, 16, .92) 62%); }
+.arena h3 { font-size: 20px; letter-spacing: .08em; text-transform: uppercase; }
+.arena p { margin-top: 4px; color: #e3d3f5; font-size: 16px; line-height: 1.35; }
+@media (min-width: 760px) { .arena { grid-column: 1 / -1; min-height: 340px; } .arena > div { padding: 90px 26px 24px; } .arena h3 { font-size: 26px; } }
+
+/* home: shelf of game icons in the hero + "coming soon" */
+.shelf { list-style: none; margin: 34px auto 0; padding: 0; max-width: 760px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 10px; }
+.shelf a { display: grid; justify-items: center; gap: 9px; text-decoration: none; color: #e6f6ff; font: 700 14px/1.2 var(--body); text-align: center; }
+.shelf .ico { position: relative; width: 84px; height: 84px; }
+.shelf img { width: 100%; height: 100%; border-radius: 20px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 14px 30px rgba(0, 0, 0, .55); transition: transform .3s; }
+.shelf a:hover img, .shelf a:focus-visible img { transform: translateY(-4px) scale(1.05); }
+.shelf .tag { position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%); padding: 4px 9px; border-radius: 9px; background: #ffb238; color: #1c1002; font: 800 11px/1 var(--body); white-space: nowrap; }
+@media (min-width: 760px) { .shelf { grid-template-columns: repeat(6, 1fr); gap: 12px; } }
+.soon-pill { display: inline-flex; align-items: center; height: 52px; padding: 0 18px; border: 1px solid rgba(255, 178, 56, .6); border-radius: 6px; background: rgba(255, 178, 56, .12); color: #ffe0a8; font: 700 17px/1.1 var(--body); }
+@media (max-width: 480px) { .soon-pill { height: 43px; padding: 0 13px; font-size: 15px; } }
+.soon-head { max-width: var(--max); margin: 0 auto; text-align: center; }

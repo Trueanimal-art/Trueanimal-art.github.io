@@ -145,22 +145,20 @@
     document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
   } else document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in'); });
 
-  /* ---------------- trailer: poster first, YouTube only on click ---------------- */
+  /* ---------------- trailer: poster first, the file loads only on click ---------------- */
   var vid = document.querySelector('.video');
   if (vid) {
     var vbtn = vid.querySelector('button'), poster = vid.querySelector('img');
     langHooks.push(function (l) {
       poster.src = poster.getAttribute('data-src-' + l);
-      var old = vid.querySelector('iframe'); if (old) { old.remove(); vbtn.hidden = false; }
+      var old = vid.querySelector('video'); if (old) { old.remove(); vbtn.hidden = false; }
     });
     vbtn.addEventListener('click', function () {
-      var id = vid.getAttribute('data-yt-' + root.lang);
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&modestbranding=1&hl=' + root.lang;
-      f.title = root.lang === 'ru' ? 'Трейлер Last Orbit' : 'Last Orbit trailer';
-      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-      vid.appendChild(f); vbtn.hidden = true;
+      var v = document.createElement('video');
+      v.src = vid.getAttribute('data-mp4-' + root.lang);
+      v.controls = true; v.autoplay = true; v.playsInline = true; v.poster = poster.src;
+      v.setAttribute('aria-label', root.lang === 'ru' ? 'Трейлер' : 'Trailer');
+      vid.appendChild(v); vbtn.hidden = true;
       if (music && !music.paused) toggleMusic();
     });
   }

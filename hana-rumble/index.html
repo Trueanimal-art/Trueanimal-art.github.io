@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://onetapgarage.ru/hana-rumble/img/og.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MobileApplication","name":"Hana Rumble","alternateName":"Битва под сакурой","url":"https://onetapgarage.ru/hana-rumble/","image":"https://onetapgarage.ru/hana-rumble/img/og.jpg","applicationCategory":"GameApplication","genre":"Fighting","operatingSystem":"Android","inLanguage":"ru","author":{"@type":"Organization","name":"OneTap Garage","url":"https://onetapgarage.ru/"}}
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Hana Rumble","alternateName":"Битва под сакурой","url":"https://onetapgarage.ru/hana-rumble/","image":"https://onetapgarage.ru/hana-rumble/img/og.jpg","applicationCategory":"GameApplication","genre":"Fighting","operatingSystem":"Android 7.0+","inLanguage":["ru","en"],"author":{"@type":"Organization","name":"OneTap Garage","url":"https://onetapgarage.ru/"}}
 </script>
 <style>
 @font-face{font-family:'HR Display';src:url(fonts/delagothicone-latcyr.woff2) format('woff2');font-display:swap}
@@ -73,6 +73,8 @@ figcaption{position:absolute;inset:auto 0 0;padding:44px 12px 11px;background:li
 .shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px;scrollbar-color:var(--line) transparent}
 .shots img{flex:none;width:min(62vw,250px);height:auto;scroll-snap-align:start}
 .fair{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px 34px;margin:24px 0 0}.fair p{margin:0;color:var(--mute)}.fair b{display:block;color:var(--gold);font-size:18px;margin-bottom:3px}
+.duo{display:grid;gap:26px;align-items:center}.duo video{display:block;width:min(100%,330px);height:auto;aspect-ratio:9/16;margin:0 auto;background:#000;border:1px solid var(--line);box-shadow:0 0 0 4px #0d0f14,0 0 0 6px var(--red)}
+@media(min-width:860px){.hero .meta{max-width:27em}.duo{grid-template-columns:350px 1fr;gap:60px}}
 footer{margin-top:56px;padding:24px 0 36px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer a{display:inline-flex;align-items:center;min-height:44px}
 @media(min-width:860px){
  .hero{min-height:min(100svh,820px);align-items:center}
@@ -97,8 +99,15 @@ footer{margin-top:56px;padding:24px 0 36px;border-top:1px solid var(--line);colo
   <p class="lead"><span class="ru">«Битва под сакурой» — аниме-файтинг для одной руки. Короткие дуэли, управление одним пальцем, а побеждает тот, кто читает замах соперника.</span><span class="en">An anime fighter for one hand. Short duels, one-finger controls, and the win goes to whoever reads the rival’s wind-up.</span></p>
   <div class="friend" id="friend" hidden><b id="fr-duel" hidden><span class="ru">Друг бросил вызов: побей его счёт</span><span class="en">A friend challenges you: beat their score</span></b><b id="fr-gift" hidden><span class="ru">Тебя позвал друг</span><span class="en">A friend invited you</span></b><span id="fr-txt"><span class="ru">Новичку по этой ссылке — 300 лепестков и сундук. Игра уже стоит на телефоне? Открой её отсюда.</span><span class="en">Newcomers get 300 petals and a chest through this link. Already have the game on this phone? Open it from here.</span></span><br><a id="fr-go" href="#"><span class="ru">Открыть в игре</span><span class="en">Open in the game</span></a></div>
   <span class="soon"><span class="ru">Скоро в Google Play</span><span class="en">Coming to Google Play</span></span>
-  <p class="age"><span class="ru">Android · бесплатно, есть покупки и ролики за награду · 16+</span><span class="en">Android · free, with purchases and rewarded videos · 16+ · game interface in Russian</span></p>
+  <p class="age"><span class="ru">Идёт закрытый тест · Android 7.0+ · бесплатно, есть покупки и ролики за награду · на русском и английском</span><span class="en">In closed testing · Android 7.0+ · free, with purchases and rewarded videos · in English and Russian</span></p>
 </div></div>
+
+<section id="trailer"><div class="wrap duo">
+  <div><video class="ru" controls playsinline preload="none" poster="video/poster-ru.webp" width="720" height="1280" aria-label="Трейлер"><source src="video/trailer-ru.mp4" type="video/mp4"></video><video class="en" controls playsinline preload="none" poster="video/poster-en.webp" width="720" height="1280" aria-label="Trailer"><source src="video/trailer-en.mp4" type="video/mp4"></video></div>
+  <div><h2><span class="ru">Финал как в аниме</span><span class="en">A finish straight out of anime</span></h2>
+  <p class="sub"><span class="ru">Набери серию и реши: забрать её ультой сейчас или тянуть дальше ради сильного финиша. Один промах сожжёт всё.</span><span class="en">Build a combo, then choose: cash it in with an ultimate now, or push on for a bigger one. One miss burns it all.</span></p>
+  <p class="sub"><span class="ru">В команде трое, и в разгар боя можно позвать следующего. А ещё у бойцов больше сорока нарядов.</span><span class="en">Your team has three fighters, and you can tag the next one in mid-fight. There are more than forty outfits to collect.</span></p></div>
+</div></section>
 
 <section><div class="wrap">
   <h2><span class="ru">Весь бой одним пальцем</span><span class="en">A whole fight with one finger</span></h2>
@@ -114,7 +123,7 @@ footer{margin-top:56px;padding:24px 0 36px;border-top:1px solid var(--line);colo
 <section><div class="wrap">
   <h2><span class="ru">Шесть арен, четыре башни</span><span class="en">Six arenas, four towers</span></h2>
   <p class="sub"><span class="ru">На каждой башне четыре ступени сложности: соперники крепнут, правила меняются, награды растут. Прервался — забег ждёт на том же ярусе.</span><span class="en">Every tower has four difficulty tiers: rivals grow stronger, rules change, rewards go up. Stop any time and the run waits on the same floor.</span></p>
-  <div class="shots" tabindex="0" role="region" aria-label="Скриншоты / Screenshots"><img src="img/shots/1.webp" width="540" height="960" loading="lazy" alt="Серия в бою, «Финиш» горит"><img src="img/shots/2.webp" width="540" height="960" loading="lazy" alt="Ульта Акане «Алая луна»"><img src="img/shots/3.webp" width="540" height="960" loading="lazy" alt="Галерея артов"><img src="img/shots/4.webp" width="540" height="960" loading="lazy" alt="Точный блок"><img src="img/shots/5.webp" width="540" height="960" loading="lazy" alt="Приём «Веер хвостов»"><img src="img/shots/6.webp" width="540" height="960" loading="lazy" alt="Башни"><img src="img/shots/7.webp" width="540" height="960" loading="lazy" alt="Команда"><img src="img/shots/8.webp" width="540" height="960" loading="lazy" alt="Наряды"></div>
+  <div class="shots" tabindex="0" role="region" aria-label="Скриншоты / Screenshots"><img src="img/shots/ru/1.webp" data-src="img/shots/{l}/1.webp" width="540" height="960" loading="lazy" decoding="async" alt="Серия ударов в бою"><img src="img/shots/ru/2.webp" data-src="img/shots/{l}/2.webp" width="540" height="960" loading="lazy" decoding="async" alt="Ульта Акане"><img src="img/shots/ru/3.webp" data-src="img/shots/{l}/3.webp" width="540" height="960" loading="lazy" decoding="async" alt="Точный блок перехватывает удар"><img src="img/shots/ru/4.webp" data-src="img/shots/{l}/4.webp" width="540" height="960" loading="lazy" decoding="async" alt="Команда из трёх бойцов"><img src="img/shots/ru/5.webp" data-src="img/shots/{l}/5.webp" width="540" height="960" loading="lazy" decoding="async" alt="Наряды бойцов"><img src="img/shots/ru/6.webp" data-src="img/shots/{l}/6.webp" width="540" height="960" loading="lazy" decoding="async" alt="Девятнадцать бойцов и их приёмы"><img src="img/shots/ru/7.webp" data-src="img/shots/{l}/7.webp" width="540" height="960" loading="lazy" decoding="async" alt="Живые арены"><img src="img/shots/ru/8.webp" data-src="img/shots/{l}/8.webp" width="540" height="960" loading="lazy" decoding="async" alt="Четыре башни"></div>
 </div></section>
 
 <section><div class="wrap">
@@ -133,6 +142,8 @@ footer{margin-top:56px;padding:24px 0 36px;border-top:1px solid var(--line);colo
   var root=document.documentElement,q=new URLSearchParams(location.search);
   function setLang(l,save){root.lang=l;if(save)try{localStorage.setItem('lo-lang',l)}catch(e){}
     document.title=root.getAttribute('data-title-'+l);
+    document.querySelectorAll('video.'+(l==='ru'?'en':'ru')).forEach(function(v){v.pause()});
+    document.querySelectorAll('[data-src]').forEach(function(i){var u=i.getAttribute('data-src').replace('{l}',l);if(i.getAttribute('src')!==u)i.src=u});
     document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===l))})}
   document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'),true)})});
   setLang(root.lang,false);
